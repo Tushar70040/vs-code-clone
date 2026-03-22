@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NFC — Naxali Fried Chicken, Patna</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #C9A84C; --gold-light: #E8C97A; --gold-dim: #8A6F2E;
+    --dark: #0D0B08; --dark2: #161310; --dark3: #1E1A14;
+    --cream: #F5EDD6; --cream-dim: #C8B98A; --white: #FAF6EE;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--dark); color: var(--cream); font-family: 'Montserrat', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 56px;
+    background: linear-gradient(180deg, rgba(13,11,8,0.97) 0%, rgba(13,11,8,0) 100%);
+    transition: background 0.4s;
+  }
+  nav.scrolled { background: rgba(13,11,8,0.97); border-bottom: 1px solid rgba(201,168,76,0.15); }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--gold-light); letter-spacing: 3px; text-decoration: none; }
+  .nav-logo span { font-style: italic; color: var(--gold); }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a { color: var(--cream-dim); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  #hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    position: relative; overflow: hidden; padding: 120px 24px 80px;
+    background: radial-gradient(ellipse at 50% 60%, #2A1F0A 0%, #0D0B08 70%);
+  }
+  .hero-bg-text {
+    position: absolute; font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(100px, 18vw, 240px); font-weight: 300;
+    color: rgba(201,168,76,0.04); letter-spacing: 20px;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    white-space: nowrap; pointer-events: none; user-select: none;
+  }
+  .hero-tag { font-size: 10px; letter-spacing: 6px; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; animation: fadeUp 0.8s ease both; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(52px, 10vw, 110px); font-weight: 300; line-height: 1.05; color: var(--white); letter-spacing: 2px; animation: fadeUp 0.9s ease 0.1s both; }
+  .hero-title em { color: var(--gold-light); font-style: italic; }
+  .hero-sub { margin-top: 22px; max-width: 480px; font-size: 13px; line-height: 1.9; letter-spacing: 1px; color: var(--cream-dim); animation: fadeUp 1s ease 0.2s both; }
+  .hero-divider { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 32px auto; animation: fadeUp 1s ease 0.3s both; }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; animation: fadeUp 1s ease 0.4s both; }
+  .btn-gold { padding: 14px 38px; background: linear-gradient(135deg, var(--gold-dim), var(--gold)); color: var(--dark); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; border: none; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 600; transition: all 0.3s; text-decoration: none; display: inline-block; }
+  .btn-gold:hover { background: linear-gradient(135deg, var(--gold), var(--gold-light)); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.3); }
+  .btn-outline { padding: 14px 38px; background: transparent; color: var(--gold-light); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; border: 1px solid rgba(201,168,76,0.4); cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 500; transition: all 0.3s; text-decoration: none; display: inline-block; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.05); transform: translateY(-2px); }
+  .hero-stats { display: flex; gap: 60px; margin-top: 72px; animation: fadeUp 1s ease 0.5s both; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; color: var(--gold-light); line-height: 1; }
+  .stat-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--cream-dim); margin-top: 6px; }
+
+  section { padding: 100px 56px; }
+  .section-tag { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: block; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 5vw, 58px); font-weight: 300; line-height: 1.15; color: var(--white); }
+  .section-title em { color: var(--gold-light); font-style: italic; }
+  .gold-line { width: 50px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); margin: 24px 0; }
+
+  #menu { background: var(--dark2); }
+  .menu-header { text-align: center; margin-bottom: 64px; }
+  .menu-header .gold-line { margin: 24px auto; }
+  .menu-cats { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 56px; }
+  .cat-btn { padding: 9px 24px; border: 1px solid rgba(201,168,76,0.25); background: transparent; color: var(--cream-dim); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; font-family: 'Montserrat', sans-serif; transition: all 0.3s; }
+  .cat-btn.active, .cat-btn:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); color: var(--gold-light); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2px; max-width: 1200px; margin: 0 auto; }
+  .menu-card { background: var(--dark3); padding: 32px 28px; border: 1px solid rgba(201,168,76,0.08); transition: all 0.4s; position: relative; overflow: hidden; cursor: pointer; display: none; }
+  .menu-card.visible { display: block; }
+  .menu-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0; transition: opacity 0.4s; }
+  .menu-card:hover { background: #201C14; border-color: rgba(201,168,76,0.2); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
+  .menu-card:hover::before { opacity: 1; }
+  .menu-card-emoji { font-size: 32px; margin-bottom: 16px; display: block; }
+  .menu-card-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: var(--white); margin-bottom: 8px; }
+  .menu-card-desc { font-size: 12px; line-height: 1.7; color: var(--cream-dim); margin-bottom: 20px; }
+  .menu-card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .menu-price { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--gold-light); font-weight: 300; }
+  .menu-badge { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px; border: 1px solid; }
+  .badge-hot { color: #E8624A; border-color: rgba(232,98,74,0.4); }
+  .badge-new { color: var(--gold); border-color: rgba(201,168,76,0.4); }
+  .badge-veg { color: #7BC67E; border-color: rgba(123,198,126,0.4); }
+
+  #featured { background: linear-gradient(135deg, #1A1408 0%, #0D0B08 100%); display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; }
+  .featured-img { background: linear-gradient(135deg, #2A1F0A, #1A1408); display: flex; align-items: center; justify-content: center; font-size: 120px; min-height: 500px; position: relative; overflow: hidden; }
+  .featured-img::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at center, transparent 40%, rgba(13,11,8,0.6) 100%); }
+  .featured-content { padding: 80px 64px; display: flex; flex-direction: column; justify-content: center; }
+
+  #contact { background: var(--dark); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1100px; margin: 60px auto 0; align-items: start; }
+  .contact-info-block { margin-bottom: 40px; }
+  .contact-label { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; display: block; }
+  .contact-value { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--white); font-weight: 300; line-height: 1.6; }
+  .contact-value a { color: var(--gold-light); text-decoration: none; }
+  .contact-value a:hover { color: var(--gold); text-decoration: underline; }
+  .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 32px; }
+  .hour-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(201,168,76,0.1); font-size: 12px; }
+  .hour-day { color: var(--cream-dim); letter-spacing: 1px; }
+  .hour-time { color: var(--gold-light); }
+  .map-box { background: var(--dark3); border: 1px solid rgba(201,168,76,0.15); border-radius: 2px; overflow: hidden; height: 280px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+  .map-pin-visual { text-align: center; background: radial-gradient(ellipse at center, #2A1F0A, #0D0B08); width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 13px 16px; background: var(--dark3); border: 1px solid rgba(201,168,76,0.2); color: var(--cream); font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 300; outline: none; transition: border-color 0.3s; resize: none; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-group select option { background: var(--dark2); }
+
+  footer { background: #080705; border-top: 1px solid rgba(201,168,76,0.15); padding: 48px 56px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--gold-light); letter-spacing: 3px; }
+  .footer-logo span { font-style: italic; }
+  .footer-links { display: flex; gap: 32px; }
+  .footer-links a { font-size: 10px; letter-spacing: 2px; color: var(--cream-dim); text-decoration: none; text-transform: uppercase; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 10px; color: rgba(200,185,138,0.4); letter-spacing: 1px; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.shown { opacity: 1; transform: translateY(0); }
+  .toast { position: fixed; bottom: 32px; right: 32px; background: var(--dark3); border: 1px solid var(--gold); color: var(--cream); padding: 16px 24px; font-size: 13px; letter-spacing: 1px; opacity: 0; pointer-events: none; transition: opacity 0.4s; z-index: 999; box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
+  .toast.show { opacity: 1; pointer-events: auto; }
+
+  @media (max-width: 768px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    #featured { grid-template-columns: 1fr; }
+    .featured-img { min-height: 260px; font-size: 80px; }
+    .featured-content { padding: 48px 28px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero-stats { gap: 32px; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">NFC <span>Chicken</span></a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#featured">Special</a></li>
+    <li><a href="#contact">Visit Us</a></li>
+  </ul>
+  <a href="#contact" class="btn-gold" style="font-size:10px;padding:10px 24px;">Order Now</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-text">NFC</div>
+  <p class="hero-tag">Patna's Finest · Est. 2024</p>
+  <h1 class="hero-title">Naxali <em>Fried</em><br/>Chicken</h1>
+  <p class="hero-sub">Crispy, juicy, and packed with flavour — NFC brings Patna the best fried chicken experience, served hot and fresh every single day.</p>
+  <div class="hero-divider"></div>
+  <div class="hero-btns">
+    <a href="#menu" class="btn-gold">See Our Menu</a>
+    <a href="#contact" class="btn-outline">Find Us</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Menu Items</div></div>
+    <div class="stat"><div class="stat-num">4.8</div><div class="stat-label">Rating</div></div>
+    <div class="stat"><div class="stat-num">Daily</div><div class="stat-label">Fresh Made</div></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <span class="section-tag">What We Serve</span>
+    <h2 class="section-title">Our <em>Menu</em></h2>
+    <div class="gold-line"></div>
+    <p style="font-size:13px;color:var(--cream-dim);max-width:440px;margin:0 auto;line-height:1.8;">Everything is prepared fresh daily using our secret spice blend and premium ingredients.</p>
+  </div>
+  <div class="menu-cats reveal">
+    <button class="cat-btn active" onclick="filterMenu('all',this)">All Items</button>
+    <button class="cat-btn" onclick="filterMenu('chicken',this)">Fried Chicken</button>
+    <button class="cat-btn" onclick="filterMenu('burgers',this)">Burgers</button>
+    <button class="cat-btn" onclick="filterMenu('sides',this)">Sides</button>
+    <button class="cat-btn" onclick="filterMenu('drinks',this)">Drinks</button>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+
+    <div class="menu-card visible" data-cat="chicken">
+      <span class="menu-card-emoji">🍗</span>
+      <div class="menu-card-name">NFC Classic Bucket</div>
+      <div class="menu-card-desc">6 pieces of our signature crispy fried chicken with secret spice coating. Served with dip.</div>
+      <div class="menu-card-footer"><span class="menu-price">₹349</span><span class="menu-badge badge-hot">Bestseller</span></div>
+    </div>
+
+    <div class="menu-card visible" data-cat="chicken">
+      <span class="menu-card-emoji">🔥</span>
+      <div class="menu-card-name">Spicy Hot Wings</div>
+      <div class="menu-card-desc">8 pieces of fiery chicken wings tossed in our special hot sauce. Not for the faint hearted!</div>
+      <div class="menu-card-footer"><span class="menu-price">₹279</span><span class="menu-badge badge-hot">🔥 Hot</span></div>
+    </div>
+
+    <div class="menu-card visible" data-cat="chicken">
+      <span class="menu-card-emoji">🍱</span>
+      <div class="menu-card-name">Family Feast Box</div>
+      <div class="menu-card-desc">12 pieces chicken, 2 large fries, 4 drinks. Perfect for the whole family.</div>
+      <div class="menu-card-footer"><span class="menu-price">₹799</span><span class="menu-badge badge-new">Best Value</span></div>
+    </div>
+
+    <div class="menu-card visible" data-cat="burgers">
+      <span class="menu-card-emoji">🍔</span>
+      <div class="menu-card-name">NFC Crunch Burger</div>
+      <div class="menu-card-desc">Crispy fried chicken fillet, coleslaw, pickles, and our secret sauce in a toasted bun.</div>
+      <div class="menu-card-footer"><span class="menu-price">₹199</span><span class="menu-badge badge-hot">Popular</span></div>
+    </div>
+
+    <div class="menu-card visible" data-cat="burgers">
+      <span class="menu-card-emoji">🌶️</span>
+      <div class="menu-card-name">Spicy Zinger Burger</div>
+      <div class="menu-card-desc">Extra spicy chicken patty, jalapenos, pepper mayo, fresh lettuce, sesame bun.</div>
+      <div class="menu-card-footer"><span class="menu-price">₹219</span><span class="menu-badge badge-new">New</span></div>
+    </div>
+
+    <div class="menu-card visible" data-cat="sides">
+      <span class="menu-card-emoji">🍟</span>
+      <div class="menu-card-name">Masala Fries</div>
+      <div class="menu-card-desc">Crispy golden fries dusted with our special Indian spice blend. Addictively good.</div>
+      <div class="menu-card-footer"><span class="menu-price">₹99</span><span class="menu-badge badge-veg">Veg</span></div>
+    </div>
+
+    <div class="menu-card visible" data-cat="sides">
+      <span class="menu-card-emoji">🥗</span>
+      <div class="menu-card-name">Creamy Coleslaw</div>
+      <div class="menu-card-desc">Fresh cabbage, carrot, and our house creamy dressing. Perfect side with any meal.</div>
+      <div class="menu-card-footer"><span class="menu-price">₹79</span><span class="menu-badge badge-veg">Veg</span></div>
+    </div>
+
+    <div class="menu-card visible" data-cat="drinks">
+      <span class="menu-card-emoji">🥤</span>
+      <div class="menu-card-name">Chilled Lemonade</div>
+      <div class="menu-card-desc">Fresh squeezed lemon, mint, rock salt, chilled to perfection.</div>
+      <div class="menu-card-footer"><span class="menu-price">₹79</span><span class="menu-badge badge-veg">Fresh</span></div>
+    </div>
+
+    <div class="menu-card visible" data-cat="drinks">
+      <span class="menu-card-emoji">🧃</span>
+      <div class="menu-card-name">Mango Shake</div>
+      <div class="menu-card-desc">Thick Alphonso mango blended with chilled milk and a hint of cardamom.</div>
+      <div class="menu-card-footer"><span class="menu-price">₹119</span><span class="menu-badge badge-new">Seasonal</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section id="featured" style="padding:0;">
+  <div class="featured-img">🍗</div>
+  <div class="featured-content reveal">
+    <span class="section-tag">Chef's Special</span>
+    <h2 class="section-title">The <em>NFC Royal</em></h2>
+    <div class="gold-line"></div>
+    <p style="font-size:13px;line-height:1.9;color:var(--cream-dim);margin-bottom:28px;">Our crown creation — double fried chicken with our 12-spice secret coating, drizzled with honey chilli glaze, served with garlic fries and a drink. A true Patna legend.</p>
+    <div style="display:flex;gap:40px;margin-bottom:36px;">
+      <div><div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold-light);">₹399</div><div style="font-size:10px;letter-spacing:2px;color:var(--cream-dim);margin-top:4px;">Full Meal</div></div>
+      <div><div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold-light);">🔥</div><div style="font-size:10px;letter-spacing:2px;color:var(--cream-dim);margin-top:4px;">Must Try</div></div>
+    </div>
+    <a href="#contact" class="btn-gold">Visit Us Today</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div style="text-align:center;" class="reveal">
+    <span class="section-tag">Come Visit Us</span>
+    <h2 class="section-title">Find <em>NFC</em></h2>
+    <div class="gold-line" style="margin:24px auto;"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="contact-info-block">
+        <span class="contact-label">Address</span>
+        <div class="contact-value">Shashi Complex<br/>Patna, Bihar</div>
+      </div>
+      <div class="contact-info-block">
+        <span class="contact-label">Phone</span>
+        <div class="contact-value"><a href="tel:+916203878956">+91 6203878956</a></div>
+      </div>
+      <div class="contact-info-block">
+        <span class="contact-label">Email</span>
+        <div class="contact-value"><a href="mailto:wwe.908@gmail.com">wwe.908@gmail.com</a></div>
+      </div>
+      <div class="contact-info-block">
+        <span class="contact-label">Opening Hours</span>
+        <div class="hours-grid">
+          <div class="hour-row"><span class="hour-day">Monday</span><span class="hour-time">9am – 10pm</span></div>
+          <div class="hour-row"><span class="hour-day">Tuesday</span><span class="hour-time">9am – 10pm</span></div>
+          <div class="hour-row"><span class="hour-day">Wednesday</span><span class="hour-time">9am – 10pm</span></div>
+          <div class="hour-row"><span class="hour-day">Thursday</span><span class="hour-time">9am – 10pm</span></div>
+          <div class="hour-row"><span class="hour-day">Friday</span><span class="hour-time">9am – 10pm</span></div>
+          <div class="hour-row"><span class="hour-day">Saturday</span><span class="hour-time">9am – 10pm</span></div>
+          <div class="hour-row"><span class="hour-day">Sunday</span><span class="hour-time">9am – 10pm</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="map-box">
+        <div class="map-pin-visual">
+          <div style="font-size:48px;">📍</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold-light);">NFC — Naxali Fried Chicken</div>
+          <div style="font-size:11px;color:var(--cream-dim);letter-spacing:1px;">Shashi Complex, Patna</div>
+          <a href="https://maps.google.com/?q=Shashi+Complex+Patna" target="_blank" class="btn-outline" style="font-size:10px;padding:8px 20px;margin-top:8px;">Open in Maps</a>
+        </div>
+      </div>
+
+      <div style="margin-top:32px;">
+        <span class="section-tag" style="margin-bottom:20px;display:block;">Send Us a Message</span>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Your name" id="fname"/>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" placeholder="+91 00000 00000" id="fphone"/>
+          </div>
+          <div class="form-group">
+            <label>enquiry</label>
+            <select id="ftype">
+              <option>Order Enquiry</option>
+              <option>Bulk Order</option>
+              <option>Feedback</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="3" placeholder="Your message..."></textarea>
+        </div>
+        <button class="btn-gold" style="width:100%;padding:16px;" onclick="submitForm()">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">NFC <span>Chicken</span></div>
+  <div class="footer-links">
+    <a href="#menu">Menu</a>
+    <a href="#featured">Special</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2024 NFC — Naxali Fried Chicken, Patna · All rights reserved</div>
+</footer>
+
+<div class="toast" id="toast">✓ Message sent! We will get back to you soon.</div>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('shown'), i * 80);
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-card').forEach(card => {
+      card.classList.toggle('visible', cat === 'all' || card.dataset.cat === cat);
+    });
+  }
+
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+    document.getElementById('fname').value = '';
+    document.getElementById('fphone').value = '';
+  }
+</script>
+</body>
+</html>
