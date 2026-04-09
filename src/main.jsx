@@ -6,11 +6,14 @@ import Body from './body'
 import Footer from './footer'
 import Code from './code'
 
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-   <Header/>
-   <Body/>
-   <Code/>
-   <Footer/>
+    <Header/>
+    <Body />
+    <Footer/>
+   
+
+
   </StrictMode>,
 )

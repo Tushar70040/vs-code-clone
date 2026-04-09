@@ -1,6 +1,7 @@
 @import "tailwindcss";
- @layer base{
-    body{
-    background-color:rgb(0, 0, 0);
-    }
- }
+
+@layer base {
+  body {
+    @apply bg-black;
+  }
+}

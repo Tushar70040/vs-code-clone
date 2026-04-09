@@ -7,7 +7,7 @@ export default function Body() {
     <>
     
 
-      <div className="w-screen border bg-gray-950 bg-[linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,1),rgba(0,0,0,1)),url('./pic.jpg')] bg-cover bg-center flex flex-col items-center  justify-start">
+      <div className="w-screen border bg-gray-950 bg-[linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,1),rgba(0,0,0,1)),url('/pic.jpg')] bg-cover bg-center flex flex-col items-center  justify-start">
         <section>
           <div className=" w-80 md:w-160  text-center  text-white h-25 md:h-60  mt-25 mb-5 md:mt-20 font-bold text-4xl md:text-7xl  md:leading-25">
             The Open Source AI Code Editior
